@@ -9,7 +9,7 @@ unless the person says yes. This extension brings the pass to every website, and
 
 Built for the **Open Agentic Web Challenge** on Devpost.
 
-- Demo video: https://www.youtube.com/watch?v=4ApzuUeAbhM
+- Demo video: https://youtu.be/PCfoszNV36g
 - Live demo site 1 (train tickets, River Rail): https://lhub2856-bit.github.io/easy-pass/
 - Live demo site 2 (pharmacy, Linden Pharmacy): https://lhub2856-bit.github.io/linden-pharmacy/
 
