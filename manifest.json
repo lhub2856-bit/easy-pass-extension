@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Easy Pass",
+  "version": "1.2.2",
+  "description": "Your own accessibility pass. Make any website easier to read, and let AI helpers on websites know your needs, only when you say yes.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Easy Pass",
+    "default_popup": "popup.html"
+  },
+  "options_page": "pass.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.groq.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "voice-command": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Speak a command to Easy Pass"
+    },
+    "read-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Read this page to me"
+    },
+    "toggle-comfort": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Turn comfort mode on or off for this website"
+    }
+  }
+}

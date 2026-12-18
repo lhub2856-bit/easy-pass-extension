@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Easy Pass is listening</title><link rel="stylesheet" href="style.css">
+<style>
+body { background:var(--cream); text-align:center; padding:22px; }
+.mic { width:110px; height:110px; border-radius:50%; margin:6px auto 12px; display:grid; place-items:center; font-size:52px; background:#1f4d3f; color:#fff; }
+.mic.on { background:#e89b3b; animation:pulse 1.2s infinite; }
+@keyframes pulse { 50% { transform:scale(1.08); } }
+h1 { font-size:26px; color:var(--brand); margin:0 0 6px; }
+#heard { font-size:22px; min-height:32px; font-weight:700; }
+#help { font-size:15px; color:var(--muted); }
+#why { text-align:left; background:#fff; border:2px solid var(--brand); border-radius:14px; padding:12px 16px; font-size:16px; }
+</style></head>
+<body>
+  <div class="mic" id="mic" aria-hidden="true">🎤</div>
+  <h1 id="title" aria-live="assertive">Getting ready…</h1>
+  <p id="heard" aria-live="polite"></p>
+  <div id="why" hidden>
+    <b>Easy Pass needs your microphone to hear your commands.</b>
+    <p>It listens only after you press Alt + Shift + S or the Speak button, and stops after one command. Nothing is recorded or saved.</p>
+    <p id="privacy-line"></p>
+    <button id="allow">Allow microphone</button> <button id="cancel" class="ghost">Not now</button>
+  </div>
+  <p id="help">Say a command, for example: "read the page", "next heading", "click contact", or "help". Press Escape to close.</p>
+<script src="core.js"></script>
+<script src="listen.js"></script>
+</body>
+</html>

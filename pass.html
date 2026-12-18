@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Easy Pass</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="icon128.png" alt="">
+    <div><h1>My Easy Pass</h1><p>Set your needs once. Every website gets easier, and websites with an AI helper can use your pass after you say yes.</p></div>
+  </header>
+
+  <form id="maker">
+    <section class="box">
+      <h2>About you</h2>
+      <div class="field"><label for="name">Your first name (optional)</label><input id="name" maxlength="40" autocomplete="given-name" placeholder="e.g. Ingrid"></div>
+    </section>
+
+    <section class="box">
+      <h2>What helps you</h2>
+      <label class="check"><input type="checkbox" id="largeText"><span><b>Big text</b><small>Every word on every website is larger.</small></span></label>
+      <label class="check"><input type="checkbox" id="highContrast"><span><b>High contrast</b><small>Black text on white, blue underlined links.</small></span></label>
+      <label class="check"><input type="checkbox" id="simpleWords"><span><b>Simple words</b><small>AI helpers use short sentences and no hard terms.</small></span></label>
+      <label class="check"><input type="checkbox" id="stepFree"><span><b>I need step-free access</b><small>Travel and shop helpers only offer options without stairs or steps.</small></span></label>
+      <div class="field"><label for="budgetEuros">Most I want to spend on one item, in euros (optional)</label><input id="budgetEuros" type="number" inputmode="numeric" min="0" max="1000" placeholder="e.g. 40"></div>
+      <div class="field"><label for="currency">Show prices in</label><select id="currency"></select></div>
+      <div class="field"><label for="language">AI helpers answer me in</label><select id="language"></select></div>
+    </section>
+
+    <section class="box">
+      <h2>Private note</h2>
+      <p class="small">Only for you. It is never given to any website, AI or agent.</p>
+      <div class="field"><label for="privateNote">My note</label><textarea id="privateNote" rows="2" maxlength="200" placeholder="e.g. My daughter Anna helps me on Sundays."></textarea></div>
+    </section>
+
+    <section class="box">
+      <h2>What websites will see</h2>
+      <div class="preview" id="preview"></div>
+      <div class="actions" style="margin-top:14px">
+        <button type="submit">Save my Easy Pass</button>
+        <button type="button" class="ghost" id="demo">Use the demo pass (Ingrid, 78)</button>
+        <span id="saved" class="saved" role="status"></span>
+      </div>
+    </section>
+  </form>
+
+  <section class="box">
+    <h2>On every website</h2>
+    <label class="check"><input type="checkbox" id="comfortEverywhere"><span><b>Comfort mode on every website</b><small>Uses your big text and contrast choices. You can turn it off for one website from the Easy Pass button.</small></span></label>
+    <label class="check"><input type="checkbox" id="helperButton"><span><b>Show the Easy Pass button on every website</b><small>A small button in the bottom left corner: Read to me, Explain simply, comfort on or off.</small></span></label>
+  </section>
+
+  <section class="box">
+    <h2>Voice</h2>
+    <div class="field"><label for="voiceRate">Reading speed</label><select id="voiceRate"><option value="0.7">Slow</option><option value="0.9">Normal</option><option value="1.1">Fast</option></select></div>
+    <div class="field"><label for="voiceVolume">Reading volume</label><select id="voiceVolume"><option value="0.4">Quiet</option><option value="0.7">Medium</option><option value="1">Loud</option></select></div>
+    <p><b>Keyboard shortcuts (no mouse needed):</b></p>
+    <ul>
+      <li><b>Alt + Shift + S</b>: speak a command (say "help" to hear all commands)</li>
+      <li><b>Alt + Shift + R</b>: read this page to me</li>
+      <li><b>Alt + Shift + E</b>: comfort mode on or off</li>
+    </ul>
+    <p class="small">Commands you can say: read the page, stop, next heading, previous heading, repeat, where am I, list links, click (a name), bigger text, smaller text, scroll down, go back, explain simply, or any question about the page. Before pressing buttons like Buy, Pay or Send, Easy Pass asks you to say yes.</p>
+  </section>
+
+  <section class="box">
+    <h2>Websites that use my pass</h2>
+    <p class="small">Only websites you said yes to. Stop any of them here.</p>
+    <ul class="sites" id="sites"></ul>
+  </section>
+
+  <section class="box">
+    <h2>AI helper (optional)</h2>
+    <p class="small">"Explain simply" uses a free Groq key. The key stays in this browser and is sent only to Groq. "Read to me" and comfort mode work without it. Get a free key at console.groq.com.</p>
+    <div class="field"><label for="groqKey">Groq key</label><input id="groqKey" type="password" autocomplete="off" placeholder="gsk_..."></div>
+    <div class="actions"><button type="button" id="saveKey">Save key</button><button type="button" class="ghost" id="removeKey">Remove key</button><span id="keySaved" class="saved" role="status"></span></div>
+  </section>
+
+  <section class="box">
+    <h2>Delete everything</h2>
+    <p class="small">Removes your pass, your private note, your key and every website's permission from this browser.</p>
+    <button type="button" class="danger" id="wipe">Delete my Easy Pass</button>
+  </section>
+</div>
+<script src="core.js"></script>
+<script src="pass.js"></script>
+</body>
+</html>
